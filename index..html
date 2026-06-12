@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservasi Restoran — Dapur Nusantara</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ==================== LOGIN PAGE ==================== -->
+  <div id="loginPage">
+    <div class="login-left">
+      <div class="login-brand">
+        <div class="icon">🍽️</div>
+        <h1>Dapur Nusantara</h1>
+        <p>Sistem Reservasi & Manajemen Restoran</p>
+      </div>
+    </div>
+    <div class="login-right">
+      <div class="login-card">
+        <h2>Selamat Datang</h2>
+        <p class="subtitle">Masuk untuk melanjutkan ke dashboard</p>
+
+        <div class="login-info">
+          <strong>Akun Demo:</strong>
+          Penjual → penjual / penjual123<br>
+          Pembeli → pembeli / pembeli123
+        </div>
+
+        <div id="loginError" style="display:none;background:var(--red-bg);color:var(--red);padding:12px 16px;border-radius:var(--radius);font-size:.85rem;font-weight:600;margin-bottom:1rem"></div>
+
+        <form id="loginForm" onsubmit="return handleLogin(event)">
+          <div class="form-group" id="fg-username">
+            <label>Username</label>
+            <input type="text" id="loginUsername" placeholder="Masukkan username">
+            <div class="error-msg">Username wajib diisi</div>
+          </div>
+          <div class="form-group" id="fg-password">
+            <label>Password</label>
+            <input type="password" id="loginPassword" placeholder="Masukkan password">
+            <div class="error-msg">Password wajib diisi</div>
+          </div>
+          <button type="submit" class="btn btn-primary">Masuk ke Dashboard</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DASHBOARD ==================== -->
+  <div id="dashboardPage">
+    <div class="layout">
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <h2>🍽️ Dapur Nusantara</h2>
+          <p>Restaurant Management</p>
+        </div>
+        <div class="sidebar-user">
+          <div class="sidebar-avatar" id="sidebarAvatar">A</div>
+          <div class="sidebar-user-info">
+            <div class="name" id="sidebarName">Admin</div>
+            <span class="role-badge" id="sidebarRole">Penjual</span>
+          </div>
+        </div>
+        <nav class="sidebar-nav" id="sidebarNav"></nav>
+        <div class="sidebar-footer">
+          <button class="btn-logout" onclick="handleLogout()">⏻ Keluar / Logout</button>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <div class="main">
+        <div class="topbar">
+          <h1 id="pageTitle">Dashboard</h1>
+          <div class="topbar-right">
+            <span id="topbarDate"></span>
+          </div>
+        </div>
+        <div class="content" id="pageContent"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== MODAL ==================== -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modalBox">
+      <div class="modal-header">
+        <h3 id="modalTitle">Modal</h3>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <!-- ==================== PRINT AREA ==================== -->
+  <div id="printArea"></div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script src="script.js"></script>
+
+</body>
+</html>
